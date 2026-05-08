@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "92180953845",
+    "project_id": "chatify-91a6b",
+    "storage_bucket": "chatify-91a6b.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:92180953845:android:207292df091f01bccbe3bc",
+        "android_client_info": {
+          "package_name": "com.example.chatify"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCgLhUiwxArQQ11hKjFwOLYwpstQDU0xr4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
