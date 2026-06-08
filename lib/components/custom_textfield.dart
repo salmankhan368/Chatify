@@ -22,6 +22,7 @@ class CustomTextfield extends StatelessWidget {
     return TextFormField(
       validator: validator,
       onSaved: onSaved,
+
       obscureText: obsecureText,
       decoration: InputDecoration(
         prefixIcon: Icon(prefixIcon),

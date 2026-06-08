@@ -1,5 +1,6 @@
 import 'package:chatify/components/custom_textfield.dart';
 import 'package:chatify/provider/auth_provider.dart';
+import 'package:chatify/utils/routes.dart';
 import 'package:chatify/utils/sizes.dart';
 import 'package:flutter/material.dart';
 import 'package:iconsax/iconsax.dart';
@@ -26,12 +27,13 @@ class _LoginPageState extends State<LoginPage> {
           padding: EdgeInsets.all(25),
           child: Column(
             children: [
+              SizedBox(height: 30),
               Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  SizedBox(height: AppSizes.screenHeight * 0.025),
-                  Image.asset('assets/logo/blue-chat.png', height: 100),
+                  SizedBox(height: AppSizes.screenHeight * 0.050),
+                  Image.asset('assets/logo/blue-chat.png', height: 150),
                   SizedBox(height: AppSizes.screenHeight * 0.02),
                   Text(
                     'Welcome back!',
@@ -116,7 +118,11 @@ class _LoginPageState extends State<LoginPage> {
                           builder: (context, authProvider, child) {
                             if (authProvider.status ==
                                 AuthStatus.authenticating) {
-                              return Center(child: CircularProgressIndicator());
+                              return SizedBox(
+                                height: 20,
+                                width: 20,
+                                child: CircularProgressIndicator(),
+                              );
                             }
                             return SizedBox(
                               height: 40,
@@ -135,6 +141,17 @@ class _LoginPageState extends State<LoginPage> {
                                           email,
                                           password,
                                         );
+
+                                    final isLogin =
+                                        context.read<AuthProvider>().status ==
+                                        AuthStatus.authenticated;
+
+                                    if (isLogin) {
+                                      Navigator.pushReplacementNamed(
+                                        context,
+                                        AppRoutes.navigationMenu,
+                                      );
+                                    }
                                   }
                                 },
                                 child: Center(
@@ -150,7 +167,12 @@ class _LoginPageState extends State<LoginPage> {
 
                         SizedBox(height: AppSizes.screenHeight * 0.030),
                         ElevatedButton(
-                          onPressed: () {},
+                          onPressed: () {
+                            Navigator.pushNamed(
+                              context,
+                              AppRoutes.registrationPage,
+                            );
+                          },
                           child: Center(child: Text('Register')),
                         ),
                       ],
